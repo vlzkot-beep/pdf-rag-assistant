@@ -1,53 +1,51 @@
-# PDF RAG System
+# PDF RAG Assistant
 
-**PDF RAG Assistant** — современное приложение для работы с PDF документами через RAG (Retrieval-Augmented Generation) с веб-интерфейсом.
+**PDF RAG Assistant** — современное приложение для работы с PDF документами через RAG (Retrieval-Augmented Generation) с красивым веб-интерфейсом.
 
-Built with FastAPI, LangChain, OpenAI, FAISS, and PostgreSQL.
+## Возможности
 
-## Features / Возможности
-
-- 📄 **PDF Processing** — загрузка и обработка PDF файлов
-- 🎨 **Web Interface** — красивый UI для загрузки документов и задавания вопросов
+- 📄 **Обработка PDF** — загрузка и парсинг PDF файлов
+- 🎨 **Веб-интерфейс** — удобный UI для работы с документами
 - 🔍 **RAG Pipeline** — поиск релевантных чанков и генерация ответов
-- 🤖 **OpenAI Integration** — использование OpenAI embeddings и chat models
-- 🗃️ **Vector Search** — FAISS для быстрого векторного поиска
-- 💾 **Chat History** — сохранение истории в PostgreSQL/SQLite
-- 📝 **Comprehensive Logging** — подробное логирование всех операций
-- 🐳 **Docker Support** — готовые Docker и docker-compose конфигурации
+- 🤖 **Интеграция OpenAI** — использование OpenAI embeddings и chat models
+- 🗃️ **Векторный поиск** — FAISS для быстрого поиска по документам
+- 💾 **История чата** — сохранение всех вопросов и ответов
+- 📝 **Подробное логирование** — отслеживание всех операций
+- 🐳 **Docker поддержка** — готовые конфигурации для контейнеризации
 - 📚 **Swagger UI** — интерактивная документация API
 
-## Tech Stack / Стек технологий
+## Технологии
 
-| Component | Technology |
+| Компонент | Технология |
 |-----------|------------|
 | API Framework | FastAPI |
 | RAG Framework | LangChain |
-| LLM Provider | OpenAI (GPT-4o-mini) |
-| Vector Database | FAISS |
-| Database | PostgreSQL / SQLite |
-| PDF Parser | pdfplumber |
+| LLM Провайдер | OpenAI (GPT-4o-mini) |
+| Векторная база данных | FAISS |
+| База данных | PostgreSQL / SQLite |
+| Парсер PDF | pdfplumber |
 | ORM | SQLAlchemy |
 | ASGI Server | Uvicorn |
 | Frontend | HTML + JavaScript (Vanilla) |
 
-## Quick Start / Быстрый старт
+## Быстрый старт
 
-### Prerequisites / Требования
+### Требования
 
 - Python 3.10+ (для локального запуска)
 - OpenAI API Key
 - (Опционально) Docker и Docker Compose
 
-### Installation / Установка
+### Установка
 
-1. **Клонирование репозитория / Clone repository**
+1. **Клонирование репозитория**
 
 ```bash
-git clone <repository-url>
-cd RAG_BOT
+git clone https://github.com/vlzkot-beep/pdf-rag-assistant.git
+cd pdf-rag-assistant
 ```
 
-2. **Настройка переменных окружения / Configure environment variables**
+2. **Настройка переменных окружения**
 
 ```bash
 cp .env.example .env
@@ -55,12 +53,12 @@ cp .env.example .env
 
 Отредактируйте `.env` и укажите ваш OPENAI_API_KEY:
 ```env
-OPENAI_API_KEY=your_actual_api_key_here
+OPENAI_API_KEY=ваш_api_ключ
 DATABASE_URL=sqlite:///rag.db
 PDF_UPLOAD_DIR=./uploads
 ```
 
-3. **Создание виртуального окружения / Create virtual environment**
+3. **Создание виртуального окружения**
 
 ```bash
 # Windows
@@ -72,33 +70,33 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-4. **Установка зависимостей / Install dependencies**
+4. **Установка зависимостей**
 
 ```bash
-# Для Python 3.13+ (устанавливает более новые версии совместимые с numpy 2.x)
+# Для Python 3.13+ (устанавливает более новые версии, совместимые с numpy 2.x)
 pip install langchain langchain-openai langchain-community langchain-text-splitters openai fastapi uvicorn sqlalchemy python-dotenv pydantic requests pdfplumber faiss-cpu python-multipart
 
 # Или из requirements.txt (для Python 3.10-3.12)
 pip install -r requirements.txt
 ```
 
-5. **Запуск приложения / Run application**
+5. **Запуск приложения**
 
 ```bash
 python -m uvicorn app.main:app --host localhost --port 8000
 ```
 
-6. **Открытие веб-интерфейса / Open web interface**
+6. **Открытие веб-интерфейса**
 
 Откройте в браузере:
 **http://localhost:8000/static/index.html**
 
-Или используйте Swagger UI для API:
+Или используйте Swagger UI для работы с API:
 **http://localhost:8000/docs**
 
-## Usage / Использование
+## Использование
 
-### Через веб-интерфейс / Via Web Interface
+### Через веб-интерфейс
 
 1. **Загрузка PDF**
    - Откройте http://localhost:8000/static/index.html
@@ -110,9 +108,9 @@ python -m uvicorn app.main:app --host localhost --port 8000
    - Нажмите "Задать вопрос"
    - Получите ответ с источниками и уровнем уверенности
 
-### Через API / Via API
+### Через API
 
-#### 1. Health Check / Проверка здоровья
+#### 1. Проверка здоровья
 
 **GET** `/health`
 
@@ -120,14 +118,14 @@ python -m uvicorn app.main:app --host localhost --port 8000
 curl http://localhost:8000/health
 ```
 
-Response:
+Ответ:
 ```json
 {
   "status": "ok"
 }
 ```
 
-#### 2. Upload PDF / Загрузка PDF
+#### 2. Загрузка PDF
 
 **POST** `/upload`
 
@@ -137,7 +135,7 @@ Response:
 curl -X POST -F "file=@document.pdf" http://localhost:8000/upload
 ```
 
-Response:
+Ответ:
 ```json
 {
   "status": "success",
@@ -146,7 +144,7 @@ Response:
 }
 ```
 
-#### 3. Ask Question / Задать вопрос
+#### 3. Задать вопрос
 
 **POST** `/ask`
 
@@ -159,7 +157,7 @@ curl -X POST \
   http://localhost:8000/ask
 ```
 
-Response:
+Ответ:
 ```json
 {
   "answer": "Документ описывает...",
@@ -171,13 +169,13 @@ Response:
 }
 ```
 
-## Configuration / Конфигурация
+## Конфигурация
 
-### Environment Variables / Переменные окружения
+### Переменные окружения
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `OPENAI_API_KEY` | OpenAI API ключ | Required |
+| Переменная | Описание | По умолчанию |
+|-----------|-----------|---------------|
+| `OPENAI_API_KEY` | OpenAI API ключ | Обязательно |
 | `DATABASE_URL` | URL базы данных | `sqlite:///rag.db` |
 | `PDF_UPLOAD_DIR` | Директория для загрузок | `./uploads` |
 | `FAISS_INDEX_DIR` | Директория для индекса FAISS | `./faiss_index` |
@@ -187,58 +185,58 @@ Response:
 | `EMBEDDING_MODEL` | Модель для embeddings | `text-embedding-3-small` |
 | `CHAT_MODEL` | Модель для генерации ответов | `gpt-4o-mini` |
 
-## Project Structure / Структура проекта
+## Структура проекта
 
 ```
-RAG_BOT/
+pdf-rag-assistant/
 ├── app/
-│   ├── __init__.py          # Package initialization
-│   ├── main.py               # FastAPI application
-│   ├── models.py             # Pydantic models
-│   ├── rag.py                # RAG pipeline logic
-│   ├── database.py           # Database operations
-│   └── config.py             # Configuration
+│   ├── __init__.py          # Инициализация пакета
+│   ├── main.py               # FastAPI приложение
+│   ├── models.py             # Pydantic модели
+│   ├── rag.py                # Логика RAG пайплайна
+│   ├── database.py           # Операции с базой данных
+│   └── config.py             # Конфигурация
 ├── static/
-│   └── index.html           # Web interface
-├── uploads/                  # Uploaded PDFs
-├── faiss_index/             # FAISS vector index
-├── requirements.txt         # Python dependencies (Python 3.10-3.12)
-├── client_example.py        # Example Python client
-├── .env.example            # Environment variables template
-├── docker-compose.yml       # Docker Compose configuration
-├── Dockerfile              # Docker image definition
-└── README.md              # This file
+│   └── index.html           # Веб-интерфейс
+├── uploads/                  # Загруженные PDF файлы
+├── faiss_index/             # Векторный индекс FAISS
+├── requirements.txt         # Зависимости Python (Python 3.10-3.12)
+├── client_example.py        # Пример клиента на Python
+├── .env.example            # Шаблон переменных окружения
+├── docker-compose.yml       # Конфигурация Docker Compose
+├── Dockerfile              # Определение Docker образа
+└── README.md              # Этот файл
 ```
 
-## Architecture / Архитектура
+## Архитектура
 
-### RAG Pipeline Flow / Поток RAG пайплайна
+### Поток RAG пайплайна
 
 ```
-PDF Upload
+Загрузка PDF
     ↓
-Text Extraction (pdfplumber)
+Извлечение текста (pdfplumber)
     ↓
-Text Splitting (LangChain)
+Разделение на чанки (LangChain)
     ↓
-Embeddings Creation (OpenAI)
+Создание embeddings (OpenAI)
     ↓
-Vector Storage (FAISS)
+Сохранение в векторную базу (FAISS)
     ↓
-Query Processing
+Обработка запроса
     ↓
-Vector Search (FAISS)
+Векторный поиск (FAISS)
     ↓
-Context Retrieval
+Получение контекста
     ↓
-Answer Generation (OpenAI Chat)
+Генерация ответа (OpenAI Chat)
     ↓
-Response + Sources
+Ответ + Источники
 ```
 
-## Troubleshooting / Решение проблем
+## Решение проблем
 
-### Installation Issues / Проблемы с установкой
+### Проблемы с установкой
 
 **Ошибка с numpy на Python 3.13+**
 
@@ -247,7 +245,7 @@ Response + Sources
 pip install langchain langchain-openai langchain-community langchain-text-splitters openai fastapi uvicorn sqlalchemy python-dotenv pydantic requests pdfplumber faiss-cpu python-multipart
 ```
 
-**OpenAI API Region Error / Ошибка региона OpenAI**
+**Ошибка региона OpenAI**
 
 ```
 Country, region, or territory not supported
@@ -255,42 +253,42 @@ Country, region, or territory not supported
 
 Решение: Используйте VPN для доступа к OpenAI API.
 
-### Application Errors / Ошибки приложения
+### Ошибки приложения
 
-**FAISS Index Not Found / Индекс FAISS не найден**
+**Индекс FAISS не найден**
 
 ```bash
 # Загрузите PDF файл для создания индекса
 curl -X POST -F "file=@document.pdf" http://localhost:8000/upload
 ```
 
-**OpenAI API Errors / Ошибки OpenAI API**
+**Ошибки OpenAI API**
 
 ```bash
 # Проверьте OPENAI_API_KEY в .env файле
 # Убедитесь, что VPN включен (если используете)
 ```
 
-## Docker Deployment / Docker деплой
+## Docker деплой
 
-### Запуск с Docker / Run with Docker
+### Запуск с Docker
 
 ```bash
 docker-compose up -d
 ```
 
 После запуска откройте:
-- Web Interface: http://localhost:8000/static/index.html
+- Веб-интерфейс: http://localhost:8000/static/index.html
 - Swagger UI: http://localhost:8000/docs
 - Health Check: http://localhost:8000/health
 
-### Перезапуск контейнеров / Restart containers
+### Перезапуск контейнеров
 
 ```bash
 docker-compose restart
 ```
 
-### Просмотр логов / View logs
+### Просмотр логов
 
 ```bash
 # Все контейнеры
@@ -303,21 +301,21 @@ docker-compose logs -f api
 docker-compose logs -f postgres
 ```
 
-## Production Deployment / Продакшн деплой
+## Деплой в продакшн
 
-### Security Recommendations / Рекомендации по безопасности
+### Рекомендации по безопасности
 
-1. **Используйте HTTPS / Use HTTPS**
+1. **Используйте HTTPS**
    - Добавьте Nginx или другой reverse proxy
    - Настройте SSL сертификат (Let's Encrypt)
 
-2. **Скройте чувствительные данные / Hide sensitive data**
+2. **Скрытие чувствительных данных**
    ```bash
-   # Не коммитьте .env файл / Don't commit .env file
+   # Не коммитьте .env файл
    echo ".env" >> .gitignore
    ```
 
-3. **Ограничьте CORS / Restrict CORS**
+3. **Ограничение CORS**
    ```python
    # В app/main.py замените "*" на домены вашего приложения
    app.add_middleware(
@@ -329,24 +327,24 @@ docker-compose logs -f postgres
    )
    ```
 
-4. **Настройте логирование / Configure logging**
-   - Отправляйте логи в централизованную систему (ELK, Loki, etc.)
+4. **Настройка логирования**
+   - Отправляйте логи в централизованную систему (ELK, Loki, и т.д.)
    - Мониторируйте метрики приложения
 
-5. **Используйте переменные окружения / Use environment variables**
+5. **Использование переменных окружения**
    - Не храните секреты в коде
    - Используйте секреты в вашей платформе деплоя
 
-## Development / Разработка
+## Разработка
 
-### Running Tests / Запуск тестов
+### Запуск тестов
 
 ```bash
 # TODO: Добавить тесты
 pytest
 ```
 
-### Linting / Проверка кода
+### Проверка кода
 
 ```bash
 # TODO: Добавить линтеры
@@ -354,7 +352,7 @@ ruff check .
 black .
 ```
 
-## Future Enhancements / Планируемые улучшения
+## Планируемые улучшения
 
 - [ ] Аутентификация и авторизация пользователей
 - [ ] Множественная загрузка документов
@@ -365,18 +363,15 @@ black .
 - [ ] Rate limiting
 - [ ] Аналитика использования
 
-## License / Лицензия
+## Лицензия
 
 MIT License
 
-## Contributing / Участие
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+## Участие
 
 Contributions приветствуются! Пожалуйста, создавайте Pull Request.
 
-## Support / Поддержка
+## Поддержка
 
-For issues and questions, please open an issue on GitHub.
-
-Для вопросов и проблем, пожалуйста, откройте issue на GitHub.
+Для вопросов и проблем, пожалуйста, откройте issue на GitHub:
+https://github.com/vlzkot-beep/pdf-rag-assistant/issues
