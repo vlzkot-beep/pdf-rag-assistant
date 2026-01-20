@@ -1,0 +1,14 @@
+# Dependencies WITHOUT PostgreSQL - for local development with SQLite
+# Зависимости БЕЗ PostgreSQL - для локальной разработки с SQLite
+
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+langchain==0.3.5
+langchain-openai==0.1.8
+openai==1.51.2
+pdfplumber==0.10.4
+faiss-cpu==1.9.0.post1
+sqlalchemy==2.0.36
+python-dotenv==1.0.1
+pydantic==2.9.2
+requests==2.31.0

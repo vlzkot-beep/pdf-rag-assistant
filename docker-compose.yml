@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database / База данных PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    container_name: pdf-rag-postgres
+    environment:
+      POSTGRES_USER: raguser
+      POSTGRES_PASSWORD: ragpassword
+      POSTGRES_DB: rag_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U raguser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - rag-network
+
+  # FastAPI Application / FastAPI Приложение
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pdf-rag-api
+    ports:
+      - "8000:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      DATABASE_URL: postgresql://raguser:ragpassword@postgres:5432/rag_db
+      PDF_UPLOAD_DIR: ./uploads
+      FAISS_INDEX_DIR: ./faiss_index
+      CHUNK_SIZE: 1000
+      CHUNK_OVERLAP: 200
+      TOP_K: 4
+      EMBEDDING_MODEL: text-embedding-3-small
+      CHAT_MODEL: gpt-4o-mini
+    volumes:
+      - ./uploads:/app/uploads
+      - ./faiss_index:/app/faiss_index
+      - ./app.log:/app/app.log
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - rag-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  rag-network:
+    driver: bridge
